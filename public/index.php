@@ -87,6 +87,7 @@ $gallery = array_slice($gallery, 0, 50);
                 <li><a href="#paket">Paket Wisata</a></li>
                 <li><a href="#galeri">Galeri</a></li>
                 <li><a href="#syarat">Syarat &amp; Ketentuan</a></li>
+                <li><a href="#lokasi">Lokasi</a></li>
                 <?php if (is_logged_in()): ?>
                     <?php if (is_admin()): ?>
                         <li><a href="../admin/dashboard.php" class="nav-outline">Panel Admin</a></li>
@@ -380,6 +381,138 @@ $gallery = array_slice($gallery, 0, 50);
         </div>
     </section>
 
+    <!-- Location & Map Section -->
+    <section class="section section-surface" id="lokasi">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Peta &amp; Titik Lokasi</span>
+                <h2 class="section-title">Titik Kumpul &amp; Destinasi</h2>
+                <p class="section-subtitle">Pilih lokasi di samping untuk melihat peta titik kumpul utama di Waisai maupun destinasi unggulan Raja Ampat.</p>
+            </div>
+
+            <div class="location-grid">
+                <div class="map-card">
+                    <div class="map-frame-wrap">
+                        <iframe
+                            id="location-map-frame"
+                            src="https://maps.google.com/maps?q=-0.4200,130.8200&amp;z=13&amp;output=embed"
+                            title="Peta Lokasi Raja Ampat Trip"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen></iframe>
+                    </div>
+                    <div class="map-card-footer">
+                        <div class="map-selected-info">
+                            <strong id="map-selected-title">Waisai, Pulau Waigeo</strong>
+                            <span id="map-selected-desc">Titik kumpul &amp; pelabuhan transit utama · -0.4200, 130.8200</span>
+                        </div>
+                        <a id="map-open-link"
+                           href="https://www.google.com/maps/search/?api=1&amp;query=-0.4200,130.8200"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-primary btn-sm">
+                            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            Buka di Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <div class="spot-panel">
+                    <h3 class="spot-panel-title">Daftar Titik Lokasi</h3>
+                    <p class="spot-panel-sub">Klik salah satu lokasi untuk memindahkan pin peta.</p>
+                    <div class="spot-list">
+                        <button type="button" class="spot-item is-active" onclick="selectSpot(this, -0.4200, 130.8200, 13, 'Waisai, Pulau Waigeo', 'Titik kumpul &amp; pelabuhan transit utama')">
+                            <span class="spot-item-icon">
+                                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </span>
+                            <span class="spot-item-text">
+                                <strong>Waisai, Pulau Waigeo</strong>
+                                <small>Pelabuhan &amp; pusat keberangkatan</small>
+                            </span>
+                            <span class="spot-badge">Titik Kumpul</span>
+                        </button>
+
+                        <button type="button" class="spot-item" onclick="selectSpot(this, -0.5283, 130.5300, 14, 'Piaynemo', 'Gugusan bukit karst ikonik Kepulauan Fam')">
+                            <span class="spot-item-icon">
+                                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                            </span>
+                            <span class="spot-item-text">
+                                <strong>Piaynemo</strong>
+                                <small>Gugusan bukit karst Kepulauan Fam</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="spot-item" onclick="selectSpot(this, -0.5208, 130.5361, 15, 'Telaga Bintang', 'Laguna berbentuk bintang dekat Piaynemo')">
+                            <span class="spot-item-icon">
+                                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </span>
+                            <span class="spot-item-text">
+                                <strong>Telaga Bintang</strong>
+                                <small>Laguna hijau berbentuk bintang</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="spot-item" onclick="selectSpot(this, -0.4736, 130.6912, 14, 'Pulau Friwen', 'Pantai pasir putih &amp; dermaga Waigeo Selatan')">
+                            <span class="spot-item-icon">
+                                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                            </span>
+                            <span class="spot-item-text">
+                                <strong>Pulau Friwen</strong>
+                                <small>Pantai &amp; spot snorkeling tenang</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="spot-item" onclick="selectSpot(this, -0.5711, 130.6537, 14, 'Yenbuba', 'Kampung wisata &amp; spot snorkeling Pulau Mansuar')">
+                            <span class="spot-item-icon">
+                                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </span>
+                            <span class="spot-item-text">
+                                <strong>Yenbuba</strong>
+                                <small>Terumbu karang Pulau Mansuar</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="spot-item" onclick="selectSpot(this, -0.5500, 130.6167, 14, 'Pasir Timbul', 'Hamparan pasir putih saat air surut di Selat Dampier')">
+                            <span class="spot-item-icon">
+                                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+                            </span>
+                            <span class="spot-item-text">
+                                <strong>Pasir Timbul</strong>
+                                <small>Gundukan pasir tengah laut</small>
+                            </span>
+                        </button>
+
+                        <button type="button" class="spot-item" onclick="selectSpot(this, -0.3020, 130.9268, 14, 'Kali Biru (Warsambin)', 'Sungai air tawar biru jernih di Teluk Mayalibit')">
+                            <span class="spot-item-icon">
+                                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                            </span>
+                            <span class="spot-item-text">
+                                <strong>Kali Biru</strong>
+                                <small>Sungai jernih Warsambin</small>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    function selectSpot(btn, lat, lng, zoom, title, desc) {
+        document.querySelectorAll('.spot-item').forEach(function(item) {
+            item.classList.remove('is-active');
+        });
+        btn.classList.add('is-active');
+        var coords = lat.toFixed(4) + ',' + lng.toFixed(4);
+        document.getElementById('location-map-frame').src =
+            'https://maps.google.com/maps?q=' + coords + '&z=' + zoom + '&output=embed';
+        document.getElementById('map-selected-title').textContent = title;
+        document.getElementById('map-selected-desc').textContent = desc + ' · ' + lat.toFixed(4) + ', ' + lng.toFixed(4);
+        document.getElementById('map-open-link').href =
+            'https://www.google.com/maps/search/?api=1&query=' + coords;
+    }
+    </script>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -416,6 +549,7 @@ $gallery = array_slice($gallery, 0, 50);
                         <li><a href="#paket">Paket Wisata</a></li>
                         <li><a href="#galeri">Galeri Foto</a></li>
                         <li><a href="#syarat">Syarat &amp; Ketentuan</a></li>
+                        <li><a href="#lokasi">Peta &amp; Lokasi</a></li>
                         <li><a href="login.php">Masuk Akun</a></li>
                     </ul>
                 </div>
