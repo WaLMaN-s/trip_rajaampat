@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $allowed = ['jpg', 'jpeg', 'png', 'pdf'];
         $filename = $_FILES['bukti']['name'];
         $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-        
+
         $is_pdf = $ext === 'pdf';
         if (!in_array($ext, $allowed)) {
             $error = 'Format file tidak diizinkan! Gunakan JPG, PNG, atau PDF.';
@@ -36,14 +36,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $newname = 'payment_' . $pesanan_id . '_' . time() . '.' . $ext;
             $upload_path = UPLOAD_DIR . 'pembayaran/' . $newname;
-            
+
             if (!is_dir(UPLOAD_DIR . 'pembayaran/')) {
                 mkdir(UPLOAD_DIR . 'pembayaran/', 0777, true);
             }
-            
+
             if (move_uploaded_file($_FILES['bukti']['tmp_name'], $upload_path)) {
                 $stmt = $pdo->prepare("INSERT INTO pembayaran (pesanan_id, metode_pembayaran, jumlah, bukti_pembayaran, status) VALUES (?, 'qris', ?, ?, 'pending')");
-                
+
                 if ($stmt->execute([$pesanan_id, $pesanan['total_harga'], $newname])) {
                     alert('Bukti pembayaran berhasil diupload! Mohon tunggu konfirmasi admin.', 'success');
                     redirect('payment-status.php');
@@ -66,107 +66,110 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pembayaran QRIS - <?= SITE_NAME ?></title>
+    <title>Pembayaran QRIS — <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="assets/css/style.css?v=<?= ASSET_VERSION ?>">
 </head>
 <body>
     <nav class="navbar">
         <div class="container">
-            <a href="index.php" class="navbar-brand"><?= SITE_NAME ?></a>
-            <button class="navbar-toggle" type="button" aria-label="Buka menu" onclick="document.querySelector('.navbar-menu').classList.toggle('is-open')">☰</button>
+            <a href="index.php" class="navbar-brand">
+                <span class="brand-mark">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </span>
+                <span><?= SITE_NAME ?></span>
+            </a>
+            <button class="navbar-toggle" type="button" aria-label="Buka menu" onclick="document.querySelector('.navbar-menu').classList.toggle('is-open')">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
             <ul class="navbar-menu">
-                <li><a href="payment-status.php">Pesanan Saya</a></li>
-                <li><a href="logout.php">Logout</a></li>
+                <li><a href="index.php">Beranda</a></li>
+                <li><a href="payment-status.php" class="nav-outline">Pesanan Saya</a></li>
+                <li><a href="logout.php" class="nav-cta">Keluar</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="section">
+    <section class="section section-sm">
         <div class="container">
-            <a href="payment.php?id=<?= $pesanan_id ?>" style="color: var(--primary); margin-bottom: 1rem; display: inline-block;">← Pilih Metode Lain</a>
-            
-            <h2 class="section-title">📱 Pembayaran QRIS</h2>
-            
-            <?php if ($error): ?>
-                <div class="alert alert-danger"><?= $error ?></div>
-            <?php endif; ?>
-            
-            <div class="detail-container">
+            <a href="payment.php?id=<?= $pesanan_id ?>" class="back-link">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Pilih Metode Lain
+            </a>
+
+            <div class="page-header-row">
                 <div>
-                    <div class="detail-info" style="text-align: center;">
-                        <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Scan QR Code</h3>
-                        
-                        <div style="padding: 2rem; background: #f8fafc; border-radius: 12px; margin-bottom: 2rem;">
-                            <img src="assets/img/qris.jpg"  
-                                 alt="QRIS Code" 
-                                 style="max-width: 300px; width: 100%; border: 3px solid var(--primary); border-radius: 8px;"
-                                 onerror="this.onerror=null;this.src='https://via.placeholder.com/300x300?text=QR+Code'">
-                        </div>
-                          
-                        <div style="background: #e0f2fe; padding: 1.5rem; border-radius: 8px; text-align: left;">
-                            <h4 style="color: var(--primary); margin-bottom: 1rem;">📋 Cara Pembayaran:</h4>
-                            <ol style="color: var(--gray); line-height: 2;">
-                                <li>Buka aplikasi e-wallet (GoPay, OVO, Dana, ShopeePay, dll)</li>
-                                <li>Pilih menu "Scan QR" atau "Bayar"</li>
-                                <li>Scan QR Code di atas</li>
-                                <li>Masukkan nominal: <strong style="color: var(--primary);"><?= rupiah($pesanan['total_harga']) ?></strong></li>
-                                <li>Konfirmasi pembayaran</li>
-                                <li>Screenshot bukti pembayaran</li>
-                                <li>Upload bukti di form sebelah kanan</li>
-                            </ol>
-                        </div>
+                    <span class="section-eyebrow">Pembayaran Digital</span>
+                    <h1 class="section-title">Pembayaran QRIS</h1>
+                </div>
+            </div>
+
+            <?php if ($error): ?>
+                <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+            <?php endif; ?>
+
+            <div class="detail-container">
+                <div class="detail-info">
+                    <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 16px; text-align: center;">Scan Kode QRIS</h3>
+
+                    <div class="qr-frame">
+                        <img src="assets/img/qris.jpg"
+                             alt="Kode QRIS"
+                             onerror="this.onerror=null;this.src='assets/img/placeholder.jpg'">
+                    </div>
+
+                    <div class="info-callout info-callout-seafoam">
+                        <strong>Cara Pembayaran</strong>
+                        <ol>
+                            <li>Buka aplikasi e-wallet (GoPay, OVO, Dana, ShopeePay) atau mobile banking.</li>
+                            <li>Pilih menu <strong>Scan QR</strong> atau <strong>Bayar</strong>.</li>
+                            <li>Scan kode QRIS di atas.</li>
+                            <li>Masukkan nominal tepat: <strong><?= rupiah($pesanan['total_harga']) ?></strong>.</li>
+                            <li>Konfirmasi pembayaran lalu simpan tangkapan layar bukti.</li>
+                            <li>Unggah bukti pada formulir di samping.</li>
+                        </ol>
                     </div>
                 </div>
-                
+
                 <div>
-                    <div class="detail-info">
-                        <h3 style="color: var(--primary); margin-bottom: 1rem;">📤 Upload Bukti Pembayaran</h3>
-                        
-                        <div style="background: #fef3c7; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.9rem;">
-                            <strong>⚠️ Penting:</strong>
-                            <ul style="margin: 0.5rem 0 0 1.5rem;">
-                                <li>Upload screenshot bukti transfer</li>
-                                <li>Pastikan nominal dan waktu terlihat jelas</li>
-                                <li>Format: JPG, PNG, atau PDF</li>
-                                <li>Ukuran maksimal: 5MB</li>
+                    <div class="detail-info sticky-card">
+                        <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 16px;">Upload Bukti Pembayaran</h3>
+
+                        <div class="info-callout info-callout-warning" style="margin-bottom: 20px;">
+                            <strong>Catatan Unggah Bukti</strong>
+                            <ul>
+                                <li>Pastikan nominal dan waktu transaksi terlihat jelas.</li>
+                                <li>Format file: JPG, PNG, atau PDF (maksimal 5MB).</li>
                             </ul>
                         </div>
-                        
+
                         <form method="POST" enctype="multipart/form-data">
                             <div class="form-group">
                                 <label class="form-label">Pilih File Bukti Pembayaran</label>
-                                <input type="file" name="bukti" class="form-control" 
-                                       accept="image/*,.pdf" required>
+                                <input type="file" name="bukti" class="form-control" accept="image/*,.pdf" required>
                             </div>
-                            
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+
+                            <button type="submit" class="btn btn-accent btn-block btn-lg">
                                 Upload Bukti Pembayaran
                             </button>
                         </form>
-                        
-                        <hr style="margin: 2rem 0;">
-                        
-                        <h4 style="margin-bottom: 1rem;">Detail Pesanan</h4>
-                        <div style="display: grid; gap: 0.75rem; font-size: 0.95rem;">
-                            <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--gray);">Paket:</span>
-                                <span style="font-weight: 600;"><?= htmlspecialchars($pesanan['nama_paket']) ?></span>
+
+                        <div class="summary-box">
+                            <div class="summary-row">
+                                <span>Paket</span>
+                                <strong><?= htmlspecialchars($pesanan['nama_paket']) ?></strong>
                             </div>
-                            <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--gray);">Pemesan:</span>
-                                <span style="font-weight: 600;"><?= htmlspecialchars($pesanan['nama_pemesan']) ?></span>
+                            <div class="summary-row">
+                                <span>Pemesan</span>
+                                <strong><?= htmlspecialchars($pesanan['nama_pemesan']) ?></strong>
                             </div>
-                            <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--gray);">Peserta:</span>
-                                <span style="font-weight: 600;"><?= $pesanan['jumlah_peserta'] ?> orang</span>
+                            <div class="summary-row">
+                                <span>Peserta</span>
+                                <strong><?= $pesanan['jumlah_peserta'] ?> orang</strong>
                             </div>
-                        </div>
-                        
-                        <hr style="margin: 1.5rem 0;">
-                        
-                        <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold; color: var(--primary);">
-                            <span>Total:</span>
-                            <span><?= rupiah($pesanan['total_harga']) ?></span>
+                            <div class="summary-total">
+                                <span>Total</span>
+                                <span><?= rupiah($pesanan['total_harga']) ?></span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -174,10 +177,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer footer-compact">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 <?= SITE_NAME ?>. All rights reserved.</p>
+                <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?>. Seluruh hak cipta dilindungi.</p>
             </div>
         </div>
     </footer>

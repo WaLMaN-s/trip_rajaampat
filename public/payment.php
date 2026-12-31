@@ -36,95 +36,102 @@ if ($pembayaran) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pilih Metode Pembayaran - <?= SITE_NAME ?></title>
+    <title>Pilih Metode Pembayaran — <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="assets/css/style.css?v=<?= ASSET_VERSION ?>">
 </head>
 <body>
     <nav class="navbar">
         <div class="container">
-            <a href="index.php" class="navbar-brand"><?= SITE_NAME ?></a>
-            <button class="navbar-toggle" type="button" aria-label="Buka menu" onclick="document.querySelector('.navbar-menu').classList.toggle('is-open')">☰</button>
+            <a href="index.php" class="navbar-brand">
+                <span class="brand-mark">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </span>
+                <span><?= SITE_NAME ?></span>
+            </a>
+            <button class="navbar-toggle" type="button" aria-label="Buka menu" onclick="document.querySelector('.navbar-menu').classList.toggle('is-open')">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
             <ul class="navbar-menu">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="payment-status.php">Pesanan Saya</a></li>
-                <li><a href="logout.php">Logout</a></li>
+                <li><a href="index.php">Beranda</a></li>
+                <li><a href="payment-status.php" class="nav-outline">Pesanan Saya</a></li>
+                <li><a href="logout.php" class="nav-cta">Keluar</a></li>
             </ul>
         </div>
     </nav>
 
-    <section class="section">
+    <section class="section section-sm">
         <div class="container">
-            <h2 class="section-title">💳 Pilih Metode Pembayaran</h2>
-            
-            <?php show_alert(); ?>
-            
-            <div class="detail-container">
+            <div class="page-header-row">
                 <div>
-                    <div class="detail-info">
-                        <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Metode Pembayaran</h3>
-                        
-                        <div style="display: grid; gap: 1.5rem;">
-                            <a href="payment-qris.php?id=<?= $pesanan_id ?>" 
-                               style="display: block; padding: 2rem; border: 2px solid #e2e8f0; border-radius: 12px; text-align: center; transition: all 0.3s;"
-                               onmouseover="this.style.borderColor='var(--primary)'; this.style.background='#f0f9ff';"
-                               onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='white';">
-                                <div style="font-size: 3rem; margin-bottom: 1rem;">📱</div>
-                                <h3 style="color: var(--dark); margin-bottom: 0.5rem;">QRIS</h3>
-                                <p style="color: var(--gray);">Scan QR Code dengan aplikasi e-wallet Anda</p>
-                            </a>
-                            
-                            <a href="payment-transfer.php?id=<?= $pesanan_id ?>" 
-                               style="display: block; padding: 2rem; border: 2px solid #e2e8f0; border-radius: 12px; text-align: center; transition: all 0.3s;"
-                               onmouseover="this.style.borderColor='var(--primary)'; this.style.background='#f0f9ff';"
-                               onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='white';">
-                                <div style="font-size: 3rem; margin-bottom: 1rem;">🏦</div>
-                                <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Transfer Bank</h3>
-                                <p style="color: var(--gray);">Transfer ke rekening bank kami</p>
-                            </a>
-                        </div>
+                    <span class="section-eyebrow">Langkah 2 dari 2</span>
+                    <h1 class="section-title">Pilih Metode Pembayaran</h1>
+                </div>
+            </div>
+
+            <?php show_alert(); ?>
+
+            <div class="detail-container">
+                <div class="detail-info">
+                    <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 18px;">Metode Tersedia</h3>
+
+                    <div style="display: grid; gap: 16px;">
+                        <a href="payment-qris.php?id=<?= $pesanan_id ?>" class="method-card">
+                            <span class="method-icon">
+                                <svg class="svg-icon svg-icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M19 19h2v2h-2z"/><path d="M21 14v2"/><path d="M14 21h2"/></svg>
+                            </span>
+                            <div style="flex-grow: 1;">
+                                <h4 style="color: var(--primary-dark); font-size: 1.05rem; margin-bottom: 3px;">QRIS</h4>
+                                <p class="text-muted-sm" style="font-size: 0.88rem;">Scan kode QR menggunakan aplikasi e-wallet atau mobile banking Anda.</p>
+                            </div>
+                            <svg class="svg-icon" style="color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
+
+                        <a href="payment-transfer.php?id=<?= $pesanan_id ?>" class="method-card">
+                            <span class="method-icon">
+                                <svg class="svg-icon svg-icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+                            </span>
+                            <div style="flex-grow: 1;">
+                                <h4 style="color: var(--primary-dark); font-size: 1.05rem; margin-bottom: 3px;">Transfer Bank</h4>
+                                <p class="text-muted-sm" style="font-size: 0.88rem;">Transfer langsung ke rekening resmi <?= htmlspecialchars(BANK_NAME) ?> kami.</p>
+                            </div>
+                            <svg class="svg-icon" style="color: var(--primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
                     </div>
                 </div>
-                
+
                 <div>
-                    <div class="detail-info">
-                        <h3 style="color: var(--primary); margin-bottom: 1rem;">📋 Ringkasan Pesanan</h3>
-                        
-                        <div style="margin-bottom: 1.5rem;">
-                            <img src="uploads/paket/<?= htmlspecialchars($pesanan['foto']) ?>" 
-                                 alt="<?= htmlspecialchars($pesanan['nama_paket']) ?>"
-                                 style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;"
-                                 onerror="this.onerror=null;this.src='assets/img/placeholder.jpg'">
-                        </div>
-                        
-                        <h4><?= htmlspecialchars($pesanan['nama_paket']) ?></h4>
-                        <p style="color: var(--gray); margin: 0.5rem 0;"><?= htmlspecialchars($pesanan['durasi']) ?></p>
-                        
-                        <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #e2e8f0;">
-                        
-                        <div style="display: grid; gap: 0.75rem; font-size: 0.95rem;">
-                            <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--gray);">Nama Pemesan:</span>
-                                <span style="font-weight: 600;"><?= htmlspecialchars($pesanan['nama_pemesan']) ?></span>
+                    <div class="detail-info sticky-card">
+                        <span class="section-eyebrow">Ringkasan Pesanan</span>
+
+                        <img src="uploads/paket/<?= htmlspecialchars($pesanan['foto']) ?>"
+                             alt="<?= htmlspecialchars($pesanan['nama_paket']) ?>"
+                             style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-md); margin: 12px 0 16px;"
+                             onerror="this.onerror=null;this.src='assets/img/placeholder.jpg'">
+
+                        <h4 style="font-size: 1.1rem; color: var(--primary-dark);"><?= htmlspecialchars($pesanan['nama_paket']) ?></h4>
+                        <p class="text-muted-sm" style="font-size: 0.86rem;"><?= htmlspecialchars($pesanan['durasi']) ?></p>
+
+                        <div class="summary-box">
+                            <div class="summary-row">
+                                <span>Nama Pemesan</span>
+                                <strong><?= htmlspecialchars($pesanan['nama_pemesan']) ?></strong>
                             </div>
-                            <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--gray);">Tanggal Berangkat:</span>
-                                <span style="font-weight: 600;"><?= date('d/m/Y', strtotime($pesanan['tanggal_berangkat'])) ?></span>
+                            <div class="summary-row">
+                                <span>Tanggal Berangkat</span>
+                                <strong><?= date('d/m/Y', strtotime($pesanan['tanggal_berangkat'])) ?></strong>
                             </div>
-                            <div style="display: flex; justify-content: space-between;">
-                                <span style="color: var(--gray);">Jumlah Peserta:</span>
-                                <span style="font-weight: 600;"><?= $pesanan['jumlah_peserta'] ?> orang</span>
+                            <div class="summary-row">
+                                <span>Jumlah Peserta</span>
+                                <strong><?= $pesanan['jumlah_peserta'] ?> orang</strong>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total Pembayaran</span>
+                                <span><?= rupiah($pesanan['total_harga']) ?></span>
                             </div>
                         </div>
-                        
-                        <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #e2e8f0;">
-                        
-                        <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold; color: var(--primary);">
-                            <span>Total Pembayaran:</span>
-                            <span><?= rupiah($pesanan['total_harga']) ?></span>
-                        </div>
-                        
-                        <div style="margin-top: 1.5rem; padding: 1rem; background: #fef3c7; border-radius: 8px; font-size: 0.9rem;">
-                            <strong>⏰ Selesaikan pembayaran dalam 24 jam</strong>
+
+                        <div class="info-callout info-callout-warning">
+                            <strong>Selesaikan pembayaran dalam 24 jam</strong> agar slot jadwal Anda tetap terjamin.
                         </div>
                     </div>
                 </div>
@@ -132,10 +139,10 @@ if ($pembayaran) {
         </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer footer-compact">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 <?= SITE_NAME ?>. All rights reserved.</p>
+                <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?>. Seluruh hak cipta dilindungi.</p>
             </div>
         </div>
     </footer>

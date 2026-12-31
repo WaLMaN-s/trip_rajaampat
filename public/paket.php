@@ -22,56 +22,76 @@ $itinerary = array_filter(array_map('trim', explode('|', $package['itinerary']))
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($package['nama_paket']) ?> - <?= SITE_NAME ?></title>
+    <title><?= htmlspecialchars($package['nama_paket']) ?> — <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="assets/css/style.css?v=<?= ASSET_VERSION ?>">
 </head>
 <body>
     <!-- Navbar -->
     <nav class="navbar">
         <div class="container">
-            <a href="index.php" class="navbar-brand"><?= SITE_NAME ?></a>
-            <button class="navbar-toggle" type="button" aria-label="Buka menu" onclick="document.querySelector('.navbar-menu').classList.toggle('is-open')">☰</button>
+            <a href="index.php" class="navbar-brand">
+                <span class="brand-mark">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </span>
+                <span><?= SITE_NAME ?></span>
+            </a>
+            <button class="navbar-toggle" type="button" aria-label="Buka menu" onclick="document.querySelector('.navbar-menu').classList.toggle('is-open')">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
             <ul class="navbar-menu">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="paket.php">Paket Wisata</a></li>
-            
+                <li><a href="index.php">Beranda</a></li>
+                <li><a href="index.php#paket" class="active">Paket Wisata</a></li>
                 <?php if (is_logged_in()): ?>
-                    <li><a href="payment-status.php">Pesanan Saya</a></li>
-                    <li><a href="logout.php">Logout</a></li>
+                    <li><a href="payment-status.php" class="nav-outline">Pesanan Saya</a></li>
+                    <li><a href="logout.php" class="nav-cta">Keluar</a></li>
                 <?php else: ?>
-                    <li><a href="login.php">Login</a></li>
-                    <li><a href="register.php">Register</a></li>
+                    <li><a href="login.php" class="nav-outline">Masuk</a></li>
+                    <li><a href="register.php" class="nav-cta">Daftar</a></li>
                 <?php endif; ?>
             </ul>
         </div>
     </nav>
 
     <!-- Detail Section -->
-    <section class="section">
+    <section class="section section-sm">
         <div class="container">
-            <a href="index.php" style="color: var(--primary); margin-bottom: 1rem; display: inline-block;">← Kembali ke Beranda</a>
-            
+            <a href="index.php#paket" class="back-link">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali ke Daftar Paket
+            </a>
+
             <?php show_alert(); ?>
-            
+
             <div class="detail-container">
                 <div>
-                    <img src="uploads/paket/<?= htmlspecialchars($package['foto']) ?>" 
-                         alt="<?= htmlspecialchars($package['nama_paket']) ?>" 
+                    <img src="uploads/paket/<?= htmlspecialchars($package['foto']) ?>"
+                         alt="<?= htmlspecialchars($package['nama_paket']) ?>"
                          class="detail-img"
                          onerror="this.onerror=null;this.src='assets/img/placeholder.jpg'">
-                    
-                    <div class="detail-info" style="margin-top: 2rem;">
-                        <h1><?= htmlspecialchars($package['nama_paket']) ?></h1>
-                        <p style="color: var(--gray); margin: 1rem 0;"><?= nl2br(htmlspecialchars($package['deskripsi'])) ?></p>
-                        
-                        <h3 style="margin-top: 2rem; color: var(--primary);">📋 Fasilitas</h3>
+
+                    <div class="detail-info" style="margin-top: 24px;">
+                        <span class="section-eyebrow">Detail Paket Wisata</span>
+                        <h1 style="font-size: clamp(1.5rem, 2.8vw, 2rem); color: var(--primary-dark); margin-bottom: 12px;">
+                            <?= htmlspecialchars($package['nama_paket']) ?>
+                        </h1>
+                        <p style="color: var(--text-muted); line-height: 1.75;">
+                            <?= nl2br(htmlspecialchars($package['deskripsi'])) ?>
+                        </p>
+
+                        <h3 class="detail-subtitle-heading">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            Fasilitas Termasuk
+                        </h3>
                         <ul class="facility-list">
                             <?php foreach ($fasilitas as $item): ?>
                                 <li><?= htmlspecialchars(trim($item)) ?></li>
                             <?php endforeach; ?>
                         </ul>
-                        
-                        <h3 style="margin-top: 2rem; color: var(--primary);">🗓️ Itinerary</h3>
+
+                        <h3 class="detail-subtitle-heading">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Rencana Perjalanan (Itinerary)
+                        </h3>
                         <ul class="facility-list">
                             <?php foreach ($itinerary as $day): ?>
                                 <li><?= htmlspecialchars(trim($day)) ?></li>
@@ -79,27 +99,30 @@ $itinerary = array_filter(array_map('trim', explode('|', $package['itinerary']))
                         </ul>
                     </div>
                 </div>
-                
+
                 <div>
-                    <div class="detail-info">
+                    <div class="detail-info sticky-card">
+                        <span class="section-eyebrow">Harga Paket</span>
                         <div class="detail-price"><?= rupiah($package['harga']) ?></div>
-                        <p style="color: var(--gray); margin-bottom: 1rem;">Per orang untuk <?= htmlspecialchars($package['durasi']) ?></p>
-                        
+                        <p class="text-muted-sm" style="margin: 6px 0 20px; font-size: 0.88rem;">
+                            Per orang · Durasi <?= htmlspecialchars($package['durasi']) ?>
+                        </p>
+
                         <?php if (is_logged_in()): ?>
-                            <a href="checkout.php?id=<?= $package['id'] ?>" class="btn btn-primary" style="width: 100%;">
+                            <a href="checkout.php?id=<?= $package['id'] ?>" class="btn btn-accent btn-block btn-lg">
                                 Pesan Sekarang
                             </a>
                         <?php else: ?>
-                            <a href="login.php" class="btn btn-primary" style="width: 100%;">
-                                Login untuk Memesan
+                            <a href="login.php" class="btn btn-primary btn-block btn-lg">
+                                Masuk untuk Memesan
                             </a>
                         <?php endif; ?>
-                        
-                        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
-                            <h4 style="margin-bottom: 1rem;">💬 Butuh Bantuan?</h4>
-                            <p style="color: var(--gray); font-size: 0.9rem;">Hubungi kami untuk konsultasi gratis</p>
-                            <a href="https://wa.me/6281234567890" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">
-                                Chat WhatsApp
+
+                        <div class="info-callout info-callout-seafoam" style="margin-top: 22px;">
+                            <strong style="display: block; margin-bottom: 4px;">Butuh konsultasi rute?</strong>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Tim kami siap membantu menyesuaikan jadwal untuk rombongan Anda.</p>
+                            <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-outline btn-sm btn-block">
+                                Chat WhatsApp Admin
                             </a>
                         </div>
                     </div>
@@ -108,22 +131,10 @@ $itinerary = array_filter(array_map('trim', explode('|', $package['itinerary']))
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer footer-compact">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Raja Ampat Trip</h3>
-                    <p>Penyedia layanan wisata terpercaya di Raja Ampat.</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Kontak</h3>
-                    <p>📧 info@rajaampat.com</p>
-                    <p>📱 +62 812-3456-7890</p>
-                </div>
-            </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 <?= SITE_NAME ?>. All rights reserved.</p>
+                <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?>. Seluruh hak cipta dilindungi.</p>
             </div>
         </div>
     </footer>

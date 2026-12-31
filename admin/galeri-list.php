@@ -5,8 +5,6 @@ require_once '../includes/function.php';
 
 require_admin();
 
-// Sinkronkan dengan folder uploads supaya foto yang sudah ter-upload tapi belum
-// tercatat di database ikut tampil di daftar ini dan bisa dikelola (edit/hapus).
 sync_galeri_from_folder();
 
 // Get all gallery photos
@@ -18,81 +16,77 @@ $photos = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Galeri - Admin <?= SITE_NAME ?></title>
+    <title>Kelola Galeri — Admin <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="../public/assets/css/style.css?v=<?= ASSET_VERSION ?>">
 </head>
 <body>
     <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <div class="admin-main">
-
     <section class="section">
         <div class="container">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-                <h2 class="section-title" style="margin-bottom: 0;">📸 Kelola Galeri Foto</h2>
+            <div class="page-header-row">
+                <div>
+                    <span class="section-eyebrow">Dokumentasi</span>
+                    <h1 class="section-title">Kelola Galeri Foto</h1>
+                </div>
                 <a href="galeri-add.php" class="btn btn-primary">+ Tambah Foto</a>
             </div>
-            
+
             <?php show_alert(); ?>
-            
+
             <?php if (empty($photos)): ?>
-                <div class="detail-info" style="text-align: center; padding: 3rem;">
-                    <div style="font-size: 4rem; margin-bottom: 1rem;">📸</div>
-                    <h3 style="color: var(--gray); margin-bottom: 1rem;">Belum ada foto di galeri</h3>
-                    <p style="color: var(--gray); margin-bottom: 2rem;">Mulai tambahkan foto pertama Anda!</p>
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    </div>
+                    <h3>Belum ada foto di galeri</h3>
+                    <p>Mulai tambahkan foto dokumentasi perjalanan pertama Anda.</p>
                     <a href="galeri-add.php" class="btn btn-primary">+ Tambah Foto</a>
                 </div>
             <?php else: ?>
                 <div class="gallery-grid">
                     <?php foreach ($photos as $foto): ?>
-                    <div class="card" style="position: relative;">
-                        <img src="../public/uploads/galeri/<?= htmlspecialchars($foto['foto']) ?>" 
-                             alt="<?= htmlspecialchars($foto['judul']) ?>" 
-                             class="card-img"
-                             onerror="this.onerror=null;this.src='../public/assets/img/placeholder.jpg'">
-                        
-                        <?php if (!$foto['tampilkan']): ?>
-                            <div style="position: absolute; top: 10px; left: 10px; background: rgba(239,68,68,0.9); color: white; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600;">
-                                Disembunyikan
-                            </div>
-                        <?php endif; ?>
-                        
+                    <article class="card">
+                        <div class="card-media">
+                            <img src="../public/uploads/galeri/<?= htmlspecialchars($foto['foto']) ?>"
+                                 alt="<?= htmlspecialchars($foto['judul']) ?>"
+                                 class="card-img"
+                                 onerror="this.onerror=null;this.src='../public/assets/img/placeholder.jpg'">
+                            <?php if (!$foto['tampilkan']): ?>
+                                <span class="card-badge-hidden">Disembunyikan</span>
+                            <?php endif; ?>
+                        </div>
+
                         <div class="card-body">
                             <h3 class="card-title"><?= htmlspecialchars($foto['judul']) ?></h3>
                             <?php if ($foto['deskripsi']): ?>
-                                <p class="card-text"><?= htmlspecialchars(substr($foto['deskripsi'], 0, 80)) ?>...</p>
+                                <p class="card-text"><?= htmlspecialchars($foto['deskripsi']) ?></p>
                             <?php endif; ?>
-                            
-                            <div style="margin: 1rem 0; padding: 0.75rem; background: #f8fafc; border-radius: 8px; font-size: 0.9rem;">
-                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                                    <span style="color: var(--gray);">Urutan:</span>
+
+                            <div class="summary-box" style="margin: auto 0 14px; padding: 10px 12px;">
+                                <div class="summary-row" style="padding: 3px 0; font-size: 0.82rem;">
+                                    <span>Urutan</span>
                                     <strong>#<?= $foto['urutan'] ?></strong>
                                 </div>
-                                <div style="display: flex; justify-content: space-between;">
-                                    <span style="color: var(--gray);">Status:</span>
+                                <div class="summary-row" style="padding: 3px 0; font-size: 0.82rem;">
+                                    <span>Status</span>
                                     <?php if ($foto['tampilkan']): ?>
-                                        <span class="badge badge-valid">✓ Tampil</span>
+                                        <span class="badge badge-valid">Tampil</span>
                                     <?php else: ?>
-                                        <span class="badge badge-invalid">✗ Disembunyikan</span>
+                                        <span class="badge badge-invalid">Disembunyikan</span>
                                     <?php endif; ?>
                                 </div>
                             </div>
-                            
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-                                <a href="galeri-edit.php?id=<?= $foto['id'] ?>" 
-                                   class="btn" 
-                                   style="background: var(--secondary); color: white; padding: 0.75rem; font-size: 0.9rem; text-align: center;">
-                                    ✏️ Edit
-                                </a>
-                                <a href="galeri-delete.php?id=<?= $foto['id'] ?>" 
-                                   class="btn" 
-                                   style="background: var(--danger); color: white; padding: 0.75rem; font-size: 0.9rem; text-align: center;"
-                                   onclick="return confirm('Yakin ingin menghapus foto ini?')">
-                                    🗑️ Hapus
-                                </a>
+
+                            <div class="card-actions">
+                                <a href="galeri-edit.php?id=<?= $foto['id'] ?>" class="btn btn-secondary btn-sm">Edit</a>
+                                <a href="galeri-delete.php?id=<?= $foto['id'] ?>"
+                                   class="btn btn-danger-outline btn-sm"
+                                   onclick="return confirm('Yakin ingin menghapus foto ini?')">Hapus</a>
                             </div>
                         </div>
-                    </div>
+                    </article>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
@@ -102,10 +96,10 @@ $photos = $stmt->fetchAll();
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 <?= SITE_NAME ?> - Admin Panel</p>
+                <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?> — Panel Admin</p>
             </div>
         </div>
     </footer>
-    </div><!-- .admin-main -->
+    </div>
 </body>
 </html>

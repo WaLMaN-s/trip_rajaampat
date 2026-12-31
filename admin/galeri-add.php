@@ -61,73 +61,78 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Foto Galeri - Admin <?= SITE_NAME ?></title>
+    <title>Tambah Foto Galeri — Admin <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="../public/assets/css/style.css?v=<?= ASSET_VERSION ?>">
 </head>
 <body>
     <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <div class="admin-main">
-
     <section class="section">
         <div class="container">
-            <a href="galeri-list.php" style="color: var(--primary); margin-bottom: 1rem; display: inline-block;">← Kembali ke Galeri</a>
-            
-            <h2 class="section-title">➕ Tambah Foto ke Galeri</h2>
-            
+            <a href="galeri-list.php" class="back-link">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali ke Galeri
+            </a>
+
+            <div class="page-header-row">
+                <div>
+                    <span class="section-eyebrow">Galeri</span>
+                    <h1 class="section-title">Tambah Foto ke Galeri</h1>
+                </div>
+            </div>
+
             <?php if ($error): ?>
                 <div class="alert alert-danger"><?= $error ?></div>
             <?php endif; ?>
-            
-            <div class="detail-info">
+
+            <div class="admin-panel-card">
                 <form method="POST" enctype="multipart/form-data">
                     <div class="form-group">
                         <label class="form-label">Judul Foto *</label>
-                        <input type="text" name="judul" class="form-control" 
+                        <input type="text" name="judul" class="form-control"
                                placeholder="Contoh: Keindahan Bawah Laut Raja Ampat" required
                                value="<?= htmlspecialchars($_POST['judul'] ?? '') ?>">
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="form-label">Deskripsi</label>
                         <textarea name="deskripsi" class="form-control"
                                   placeholder="Ceritakan tentang foto ini..."><?= htmlspecialchars($_POST['deskripsi'] ?? '') ?></textarea>
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="form-label">Upload Foto *</label>
-                        <input type="file" name="foto" class="form-control" 
+                        <input type="file" name="foto" class="form-control"
                                accept="image/jpeg,image/png" required
                                onchange="previewImage(this)">
-                        <small style="color: var(--gray);">Format: JPG/PNG, Max: 5MB, Rekomendasi: 1200x900px</small>
-                        
-                        <div id="preview" style="margin-top: 1rem; display: none;">
-                            <img id="preview-img" style="max-width: 400px; width: 100%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                        <span class="form-hint">Format JPG/PNG, maksimal 5MB. Rekomendasi 1200×900px.</span>
+
+                        <div id="preview" style="margin-top: 16px; display: none;">
+                            <img id="preview-img" class="preview-img-box" alt="Preview foto" style="margin: 0;">
                         </div>
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="form-label">Urutan Tampil</label>
-                        <input type="number" name="urutan" class="form-control" 
+                        <input type="number" name="urutan" class="form-control"
                                placeholder="0" min="0"
                                value="<?= htmlspecialchars($_POST['urutan'] ?? '0') ?>">
-                        <small style="color: var(--gray);">Semakin kecil angka, semakin depan posisinya</small>
+                        <span class="form-hint">Semakin kecil angka, semakin depan posisinya.</span>
                     </div>
-                    
+
                     <div class="form-group">
-                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                            <input type="checkbox" name="tampilkan" value="1" checked
-                                   style="width: 20px; height: 20px; cursor: pointer;">
-                            <span class="form-label" style="margin: 0;">Tampilkan di galeri</span>
+                        <label class="checkbox-row">
+                            <input type="checkbox" name="tampilkan" value="1" checked>
+                            <span>Tampilkan di galeri</span>
                         </label>
                     </div>
-                    
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
-                        <a href="galeri-list.php" class="btn btn-outline" style="text-align: center;">
-                            Batal
-                        </a>
+
+                    <div class="form-grid-2" style="margin-top: 24px;">
+                        <a href="galeri-list.php" class="btn btn-outline">Batal</a>
                         <button type="submit" class="btn btn-primary">
-                            💾 Simpan Foto
+                            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            Simpan Foto
                         </button>
                     </div>
                 </form>
@@ -139,15 +144,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     function previewImage(input) {
         const preview = document.getElementById('preview');
         const previewImg = document.getElementById('preview-img');
-        
+
         if (input.files && input.files[0]) {
             const reader = new FileReader();
-            
             reader.onload = function(e) {
                 previewImg.src = e.target.result;
                 preview.style.display = 'block';
-            }
-            
+            };
             reader.readAsDataURL(input.files[0]);
         }
     }
@@ -156,10 +159,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 <?= SITE_NAME ?> - Admin Panel</p>
+                <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?> — Panel Admin</p>
             </div>
         </div>
     </footer>
-    </div><!-- .admin-main -->
+    </div>
 </body>
 </html>

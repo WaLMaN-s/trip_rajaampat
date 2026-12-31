@@ -20,66 +20,72 @@ $total_lost_revenue = array_sum(array_column($cancelled_orders, 'total_harga'));
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log Pesanan Dibatalkan - Admin <?= SITE_NAME ?></title>
+    <title>Log Pesanan Dibatalkan — Admin <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="../public/assets/css/style.css?v=<?= ASSET_VERSION ?>">
 </head>
 <body>
     <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <div class="admin-main">
-
     <section class="section">
         <div class="container">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-                <h2 class="section-title" style="margin-bottom: 0;">🗑️ Log Pesanan Dibatalkan</h2>
-                <div style="text-align: right;">
-                    <div style="background: #fee2e2; padding: 1rem 1.5rem; border-radius: 8px; display: inline-block;">
-                        <div style="font-size: 0.9rem; color: var(--gray);">Total Dibatalkan</div>
-                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--danger);"><?= $total_cancelled ?> Pesanan</div>
-                    </div>
+            <div class="page-header-row">
+                <div>
+                    <span class="section-eyebrow">Riwayat</span>
+                    <h1 class="section-title">Log Pesanan Dibatalkan</h1>
                 </div>
+                <span class="badge badge-invalid" style="padding: 8px 14px; font-size: 0.84rem;">
+                    <?= $total_cancelled ?> Pesanan Dibatalkan
+                </span>
             </div>
-            
+
             <?php show_alert(); ?>
-            
+
             <?php if (empty($cancelled_orders)): ?>
-                <div class="detail-info" style="text-align: center; padding: 3rem;">
-                    <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
-                    <h3 style="color: var(--success); margin-bottom: 1rem;">Tidak Ada Pembatalan</h3>
-                    <p style="color: var(--gray);">Belum ada pesanan yang dibatalkan. Semua pesanan berjalan lancar!</p>
+                <div class="empty-state">
+                    <div class="empty-state-icon" style="background: var(--success-bg); color: var(--success);">
+                        <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <h3>Tidak Ada Pembatalan</h3>
+                    <p style="margin-bottom: 0;">Belum ada pesanan yang dibatalkan. Semua pesanan berjalan lancar.</p>
                 </div>
             <?php else: ?>
-                <!-- Statistics Cards -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
-                    <div class="detail-info">
-                        <div style="text-align: center; padding: 1.5rem;">
-                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🗑️</div>
-                            <div style="font-size: 2rem; font-weight: bold; color: var(--danger);"><?= $total_cancelled ?></div>
-                            <p style="margin: 0; color: var(--gray);">Total Pesanan Dibatalkan</p>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-danger">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value"><?= $total_cancelled ?></div>
+                            <div class="stat-label">Total Pesanan Dibatalkan</div>
                         </div>
                     </div>
-                    
-                    <div class="detail-info">
-                        <div style="text-align: center; padding: 1.5rem;">
-                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💸</div>
-                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--danger);"><?= rupiah($total_lost_revenue) ?></div>
-                            <p style="margin: 0; color: var(--gray);">Potensi Revenue Hilang</p>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-coral">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value stat-value-money"><?= rupiah($total_lost_revenue) ?></div>
+                            <div class="stat-label">Potensi Revenue Hilang</div>
                         </div>
                     </div>
-                    
-                    <div class="detail-info">
-                        <div style="text-align: center; padding: 1.5rem;">
-                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
-                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-ocean">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value">
                                 <?= $total_cancelled > 0 ? number_format(($total_cancelled / ($total_cancelled + 10)) * 100, 1) : 0 ?>%
                             </div>
-                            <p style="margin: 0; color: var(--gray);">Estimasi Cancel Rate</p>
+                            <div class="stat-label">Estimasi Cancel Rate</div>
                         </div>
                     </div>
                 </div>
-                
-                <div class="detail-info">
-                    <div style="overflow-x: auto;">
+
+                <div class="admin-panel-card">
+                    <div class="table-wrap">
                         <table class="table">
                             <thead>
                                 <tr>
@@ -99,24 +105,24 @@ $total_lost_revenue = array_sum(array_column($cancelled_orders, 'total_harga'));
                                     <td><strong>#<?= $order['pesanan_id'] ?></strong></td>
                                     <td>
                                         <strong><?= htmlspecialchars($order['user_nama']) ?></strong><br>
-                                        <small style="color: var(--gray);"><?= htmlspecialchars($order['user_email']) ?></small>
+                                        <span class="text-muted-sm"><?= htmlspecialchars($order['user_email']) ?></span>
                                     </td>
                                     <td><?= htmlspecialchars($order['nama_paket']) ?></td>
                                     <td><?= date('d/m/Y', strtotime($order['tanggal_berangkat'])) ?></td>
                                     <td><?= $order['jumlah_peserta'] ?> orang</td>
-                                    <td style="color: var(--danger); font-weight: 600;"><?= rupiah($order['total_harga']) ?></td>
+                                    <td class="money-val" style="color: var(--danger);"><?= rupiah($order['total_harga']) ?></td>
                                     <td>
-                                        <div style="max-width: 200px;">
+                                        <div style="max-width: 220px;">
                                             <?= htmlspecialchars(substr($order['alasan_pembatalan'], 0, 50)) ?>
                                             <?php if (strlen($order['alasan_pembatalan']) > 50): ?>
-                                                <a href="#" onclick="alert('<?= htmlspecialchars(addslashes($order['alasan_pembatalan'])) ?>'); return false;" 
-                                                   style="color: var(--primary);">...selengkapnya</a>
+                                                <a href="#" onclick="alert('<?= htmlspecialchars(addslashes($order['alasan_pembatalan'])) ?>'); return false;"
+                                                   style="color: var(--primary); font-weight: 600;">...selengkapnya</a>
                                             <?php endif; ?>
                                         </div>
                                     </td>
                                     <td>
                                         <?= date('d/m/Y H:i', strtotime($order['cancelled_at'])) ?><br>
-                                        <small style="color: var(--gray);"><?= time_ago($order['cancelled_at']) ?></small>
+                                        <span class="text-muted-sm"><?= time_ago($order['cancelled_at']) ?></span>
                                     </td>
                                 </tr>
                                 <?php endforeach; ?>
@@ -124,10 +130,10 @@ $total_lost_revenue = array_sum(array_column($cancelled_orders, 'total_harga'));
                         </table>
                     </div>
                 </div>
-                
-                <div style="margin-top: 2rem; padding: 1.5rem; background: #fef3c7; border-radius: 8px;">
-                    <strong>💡 Tips Mengurangi Pembatalan:</strong>
-                    <ul style="margin: 0.5rem 0 0 1.5rem; color: var(--dark);">
+
+                <div class="info-callout info-callout-seafoam">
+                    <strong>Tips Mengurangi Pembatalan</strong>
+                    <ul>
                         <li>Pastikan deskripsi paket jelas dan detail</li>
                         <li>Berikan kebijakan pembatalan yang fleksibel</li>
                         <li>Follow up cepat setelah booking</li>
@@ -142,10 +148,10 @@ $total_lost_revenue = array_sum(array_column($cancelled_orders, 'total_harga'));
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 <?= SITE_NAME ?> - Admin Panel</p>
+                <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?> — Panel Admin</p>
             </div>
         </div>
     </footer>
-    </div><!-- .admin-main -->
+    </div>
 </body>
 </html>

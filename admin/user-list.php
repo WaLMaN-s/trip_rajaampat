@@ -7,7 +7,7 @@ require_admin();
 
 // Get all users
 $stmt = $pdo->query("
-    SELECT u.*, 
+    SELECT u.*,
            COUNT(DISTINCT p.id) as total_pesanan,
            SUM(CASE WHEN pm.status = 'valid' THEN pm.jumlah ELSE 0 END) as total_spending
     FROM users u
@@ -24,93 +24,80 @@ $users = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar User - Admin <?= SITE_NAME ?></title>
+    <title>Daftar Pengguna — Admin <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="../public/assets/css/style.css?v=<?= ASSET_VERSION ?>">
 </head>
 <body>
     <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <div class="admin-main">
-
     <section class="section">
         <div class="container">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-                <h2 class="section-title" style="margin-bottom: 0;">👥 Daftar User Terdaftar</h2>
-                <div style="background: #f0f9ff; padding: 1rem 1.5rem; border-radius: 8px;">
-                    <strong style="color: var(--primary);">Total: <?= count($users) ?> User</strong>
+            <div class="page-header-row">
+                <div>
+                    <span class="section-eyebrow">Pelanggan</span>
+                    <h1 class="section-title">Daftar Pengguna Terdaftar</h1>
                 </div>
+                <span class="badge badge-neutral" style="padding: 8px 14px; font-size: 0.85rem;">Total: <?= count($users) ?> Pengguna</span>
             </div>
-            
+
             <?php show_alert(); ?>
-            
+
             <?php if (empty($users)): ?>
-                <div class="detail-info" style="text-align: center; padding: 3rem;">
-                    <div style="font-size: 4rem; margin-bottom: 1rem;">👥</div>
-                    <h3 style="color: var(--gray); margin-bottom: 1rem;">Belum ada user terdaftar</h3>
-                    <p style="color: var(--gray);">User akan muncul di sini setelah melakukan registrasi</p>
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    </div>
+                    <h3>Belum ada pengguna terdaftar</h3>
+                    <p>Pengguna akan muncul di sini setelah melakukan registrasi.</p>
                 </div>
             <?php else: ?>
-                <div class="detail-info">
-                    <div style="overflow-x: auto;">
+                <div class="admin-panel-card">
+                    <div class="table-wrap">
                         <table class="table">
                             <thead>
                                 <tr>
-                                   
                                     <th>Nama</th>
                                     <th>Kontak</th>
                                     <th>Tanggal Daftar</th>
                                     <th>Total Pesanan</th>
-                                    <th>Total Spending</th>
+                                    <th>Total Belanja</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach ($users as $user): ?>
                                 <tr>
-                                   
                                     <td>
-                                        <strong><?= htmlspecialchars($user['nama']) ?></strong><br>
+                                        <strong><?= htmlspecialchars($user['nama']) ?></strong>
                                         <?php if ($user['alamat']): ?>
-                                            <small style="color: var(--gray);">📍 <?= htmlspecialchars(substr($user['alamat'], 0, 30)) ?>...</small>
+                                            <br><span class="text-muted-sm"><?= htmlspecialchars(mb_strimwidth($user['alamat'], 0, 38, '...')) ?></span>
                                         <?php endif; ?>
                                     </td>
                                     <td>
-                                        <div style="font-size: 0.9rem;">
-                                            📧 <?= htmlspecialchars($user['email']) ?><br>
-                                            <?php if ($user['no_hp']): ?>
-                                                📱 <?= htmlspecialchars($user['no_hp']) ?>
-                                            <?php endif; ?>
-                                        </div>
+                                        <div style="font-size: 0.88rem;"><?= htmlspecialchars($user['email']) ?></div>
+                                        <?php if ($user['no_hp']): ?>
+                                            <span class="text-muted-sm"><?= htmlspecialchars($user['no_hp']) ?></span>
+                                        <?php endif; ?>
                                     </td>
                                     <td><?= date('d/m/Y', strtotime($user['created_at'])) ?></td>
-                                    <td style="text-align: center;">
+                                    <td>
                                         <?php if ($user['total_pesanan'] > 0): ?>
                                             <span class="badge badge-valid"><?= $user['total_pesanan'] ?> Pesanan</span>
                                         <?php else: ?>
-                                            <span class="badge badge-pending">Belum Pesan</span>
+                                            <span class="badge badge-neutral">Belum Pesan</span>
                                         <?php endif; ?>
                                     </td>
-                                    <td>
-                                        <?php if ($user['total_spending'] > 0): ?>
-                                            <strong style="color: var(--success);"><?= rupiah($user['total_spending']) ?></strong>
-                                        <?php else: ?>
-                                            <span style="color: var(--gray);">Rp 0</span>
-                                        <?php endif; ?>
+                                    <td class="money-val">
+                                        <?= $user['total_spending'] > 0 ? rupiah($user['total_spending']) : 'Rp 0' ?>
                                     </td>
                                     <td>
-                                        <a href="user-detail.php?id=<?= $user['id'] ?>" 
-                                           class="btn btn-primary" 
-                                           style="padding: 0.5rem 1rem; font-size: 0.85rem;">
-                                            Detail
-                                        </a>
+                                        <a href="user-detail.php?id=<?= $user['id'] ?>" class="btn btn-primary btn-sm">Detail</a>
                                     </td>
                                 </tr>
                                 <?php endforeach; ?>
                             </tbody>
                         </table>
-                    </div>
-                </div>
-        
                     </div>
                 </div>
             <?php endif; ?>
@@ -120,10 +107,10 @@ $users = $stmt->fetchAll();
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 <?= SITE_NAME ?> - Admin Panel</p>
+                <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?> — Panel Admin</p>
             </div>
         </div>
     </footer>
-    </div><!-- .admin-main -->
+    </div>
 </body>
 </html>

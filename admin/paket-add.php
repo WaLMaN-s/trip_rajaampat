@@ -72,90 +72,95 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Paket Wisata - Admin <?= SITE_NAME ?></title>
+    <title>Tambah Paket Wisata — Admin <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="../public/assets/css/style.css?v=<?= ASSET_VERSION ?>">
 </head>
 <body>
     <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <div class="admin-main">
-
     <section class="section">
         <div class="container">
-            <a href="paket-list.php" style="color: var(--primary); margin-bottom: 1rem; display: inline-block;">← Kembali ke Daftar Paket</a>
-            
-            <h2 class="section-title">➕ Tambah Paket Wisata Baru</h2>
-            
+            <a href="paket-list.php" class="back-link">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali ke Daftar Paket
+            </a>
+
+            <div class="page-header-row">
+                <div>
+                    <span class="section-eyebrow">Katalog</span>
+                    <h1 class="section-title">Tambah Paket Wisata Baru</h1>
+                </div>
+            </div>
+
             <?php if ($error): ?>
                 <div class="alert alert-danger"><?= $error ?></div>
             <?php endif; ?>
-            
-            <div class="detail-info">
+
+            <div class="admin-panel-card">
                 <form method="POST" enctype="multipart/form-data">
                     <div class="form-group">
                         <label class="form-label">Nama Paket Wisata *</label>
-                        <input type="text" name="nama_paket" class="form-control" 
+                        <input type="text" name="nama_paket" class="form-control"
                                placeholder="Contoh: Paket Snorkeling Paradise" required
                                value="<?= htmlspecialchars($_POST['nama_paket'] ?? '') ?>">
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="form-label">Deskripsi *</label>
                         <textarea name="deskripsi" class="form-control" required
                                   placeholder="Jelaskan tentang paket wisata ini..."><?= htmlspecialchars($_POST['deskripsi'] ?? '') ?></textarea>
                     </div>
-                    
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+
+                    <div class="form-grid-2">
                         <div class="form-group">
                             <label class="form-label">Durasi *</label>
-                            <input type="text" name="durasi" class="form-control" 
+                            <input type="text" name="durasi" class="form-control"
                                    placeholder="Contoh: 3 Hari 2 Malam" required
                                    value="<?= htmlspecialchars($_POST['durasi'] ?? '') ?>">
                         </div>
-                        
+
                         <div class="form-group">
                             <label class="form-label">Harga (Rp) *</label>
-                            <input type="number" name="harga" class="form-control" 
+                            <input type="number" name="harga" class="form-control"
                                    placeholder="Contoh: 3500000" required min="0"
                                    value="<?= htmlspecialchars($_POST['harga'] ?? '') ?>">
                         </div>
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="form-label">Foto Paket</label>
-                        <input type="file" name="foto" class="form-control" 
+                        <input type="file" name="foto" class="form-control"
                                accept="image/jpeg,image/png">
-                        <small style="color: var(--gray);">Format: JPG/PNG, Max: 5MB, Rekomendasi: 800x600px</small>
+                        <span class="form-hint">Format JPG/PNG, maksimal 5MB. Rekomendasi rasio 4:3 (800×600px).</span>
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="form-label">Fasilitas</label>
                         <textarea name="fasilitas" class="form-control"
                                   placeholder="Pisahkan dengan koma. Contoh: Penginapan, Makan 3x sehari, Peralatan snorkeling, Guide profesional"><?= htmlspecialchars($_POST['fasilitas'] ?? '') ?></textarea>
-                        <small style="color: var(--gray);">Pisahkan setiap fasilitas dengan koma (,)</small>
+                        <span class="form-hint">Pisahkan setiap fasilitas dengan koma (,).</span>
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="form-label">Itinerary</label>
                         <textarea name="itinerary" class="form-control"
                                   placeholder="Pisahkan dengan | (pipe). Contoh: Hari 1: Check in - Island hopping|Hari 2: Snorkeling|Hari 3: Check out"><?= htmlspecialchars($_POST['itinerary'] ?? '') ?></textarea>
-                        <small style="color: var(--gray);">Pisahkan setiap hari dengan | (pipe/garis vertikal)</small>
+                        <span class="form-hint">Pisahkan setiap hari dengan | (garis vertikal).</span>
                     </div>
-                    
+
                     <div class="form-group">
-                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                            <input type="checkbox" name="tersedia" value="1" checked
-                                   style="width: 20px; height: 20px; cursor: pointer;">
-                            <span class="form-label" style="margin: 0;">Paket tersedia untuk dijual</span>
+                        <label class="checkbox-row">
+                            <input type="checkbox" name="tersedia" value="1" checked>
+                            <span>Paket tersedia untuk dijual</span>
                         </label>
                     </div>
-                    
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;">
-                        <a href="paket-list.php" class="btn btn-outline" style="text-align: center;">
-                            Batal
-                        </a>
+
+                    <div class="form-grid-2" style="margin-top: 24px;">
+                        <a href="paket-list.php" class="btn btn-outline">Batal</a>
                         <button type="submit" class="btn btn-primary">
-                            💾 Simpan Paket
+                            <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            Simpan Paket
                         </button>
                     </div>
                 </form>
@@ -166,10 +171,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 <?= SITE_NAME ?> - Admin Panel</p>
+                <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?> — Panel Admin</p>
             </div>
         </div>
     </footer>
-    </div><!-- .admin-main -->
+    </div>
 </body>
 </html>
